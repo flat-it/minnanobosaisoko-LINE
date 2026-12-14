@@ -73,7 +73,10 @@ async function loadList() {
         return;
     }
 
-    const items = res.items;
+    // ナンバー順（数値として自然順：1, 2, 10 …）に並べ替え
+    const items = (res.items || []).slice().sort((a, b) =>
+        String(a.number ?? "").localeCompare(String(b.number ?? ""), "ja", { numeric: true })
+    );
 
     if (!items || items.length === 0) {
         document.getElementById("status").innerHTML =
